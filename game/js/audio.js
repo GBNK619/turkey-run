@@ -1,7 +1,9 @@
 // Tiny WebAudio sound effects, all synthesized — no audio files.
 export function createAudio() {
   let ctx = null;
+  let muted = false;
   function ensure() {
+    if (muted) return null;
     if (!ctx) {
       try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { ctx = null; }
     }
@@ -23,6 +25,8 @@ export function createAudio() {
     osc.start(t); osc.stop(t + dur);
   }
   return {
+    toggleMute() { muted = !muted; return muted; },
+    isMuted() { return muted; },
     jump() { tone(280, 0.16, 'square', 0.07, 520); },
     coin() { tone(880, 0.09, 'sine', 0.1); setTimeout(() => tone(1320, 0.12, 'sine', 0.1), 70); },
     hit() { tone(160, 0.25, 'sawtooth', 0.14, 60); },

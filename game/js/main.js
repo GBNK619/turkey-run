@@ -63,6 +63,7 @@ function runGame() {
       if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'Enter') jumpQueued = true;
       if (e.code === 'Enter') confirmQueued = true;
       if (e.code === 'KeyP') togglePause();
+      if (e.code === 'KeyM') audio.toggleMute();
       if (e.code === 'KeyR' && game.state.screen === SCREEN_OVER) restart();
     }
     if (e.type === 'keyup') keys[e.code] = false;

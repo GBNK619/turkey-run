@@ -63,6 +63,7 @@ export function drawTitle(ctx, best) {
     'Gobble or be gobbled — Thanksgiving is coming!',
     'The farmer is behind you. The oven is waiting.',
     'SPACE / ↑ / CLICK — jump      ↓ — slide under branches & knives',
+    'P — pause      M — mute      R — restart after being caught',
     'Grab corn for +25. Reach 2000 m to escape.',
     best > 0 ? `Best score so far: ${best}` : 'No best score yet — make the first run count.',
     'Press ENTER or CLICK to start',
